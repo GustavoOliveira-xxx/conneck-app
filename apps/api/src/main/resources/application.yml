@@ -39,7 +39,7 @@ server:
         secure: ${COOKIE_SECURE:false}
         same-site: strict
 conneck:
-  url-publica: ${PUBLIC_URL:http://localhost:5173}
+  url-publica: ${PUBLIC_URL:${RENDER_EXTERNAL_URL:http://localhost:5173}}
   mail-remetente: ${MAIL_FROM:nao-responda@conneck.local}
   admin:
     nome: ${CONNECK_ADMIN_NAME:Administrador CK}

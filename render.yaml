@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: conneck
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    dockerContext: .
+    dockerfilePath: ./infra/render/Dockerfile
+    healthCheckPath: /api/auth/config
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: MFA_REQUIRED
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_PASSWORD
+        sync: false

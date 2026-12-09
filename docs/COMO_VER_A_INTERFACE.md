@@ -1,15 +1,31 @@
 # Como ver a interface do ConneCK
 
-Este guia mostra como rodar o ConneCK no seu computador com dados de demonstração e navegar pelos cinco perfis.
+Este guia mostra como ver o ConneCK com dados de demonstração e navegar pelos cinco perfis: online, pelo Render, sem instalar nada, ou no seu computador, com Docker.
 
-## 1. Instale o necessário
+## Online, pelo Render
+
+1. Entre em [dashboard.render.com](https://dashboard.render.com) e clique em **New > Blueprint**.
+2. Escolha o repositório `conneck-app`. Se ele não aparecer, clique em **Configure GitHub** e libere o acesso do Render a esse repositório.
+3. O Render lê o arquivo `render.yaml` e mostra o serviço `conneck`. Em `DEMO_PASSWORD`, digite a senha que as contas de demonstração vão usar.
+4. Clique em **Deploy Blueprint**. A primeira publicação leva de 5 a 10 minutos.
+5. Abra o endereço que aparece no topo do serviço, algo como `https://conneck.onrender.com`, e entre com as contas da tabela da seção 5 abaixo, usando a senha que você definiu.
+
+Como funciona:
+
+- Cada push na `main` publica a nova versão automaticamente.
+- No plano gratuito o serviço dorme após 15 minutos sem acesso. O primeiro acesso depois disso leva cerca de 1 minuto.
+- O banco roda dentro do próprio serviço (`infra/render`). Sempre que o serviço reinicia ou é publicado de novo, a escola de demonstração é recriada do zero. Para guardar dados de verdade, crie um PostgreSQL no Render e preencha `DB_URL`, `DB_OWNER_USER`, `DB_OWNER_PASSWORD`, `DB_APP_USER` e `DB_APP_PASSWORD` nas variáveis do serviço.
+
+## No seu computador, com Docker
+
+### 1. Instale o necessário
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows, macOS ou Linux). Depois de instalar, abra o Docker Desktop e espere ele indicar que está rodando.
 - [Git](https://git-scm.com/downloads).
 
 Não é preciso instalar Java, Node nem PostgreSQL: o Docker cuida de tudo.
 
-## 2. Baixe o projeto
+### 2. Baixe o projeto
 
 ```bash
 git clone https://github.com/GustavoOliveira-xxx/conneck-app.git
@@ -19,7 +35,7 @@ git clone https://github.com/GustavoOliveira-xxx/conneck-app.git
 cd conneck-app
 ```
 
-## 3. Ative os dados de demonstração
+### 3. Ative os dados de demonstração
 
 Crie um arquivo chamado `.env` na pasta `conneck-app` com estas duas linhas:
 
@@ -31,7 +47,7 @@ MFA_REQUIRED=false
 - `SPRING_PROFILES_ACTIVE=demo` cria uma escola fictícia com usuários, turmas, atividades, comunicados, processos seletivos e oportunidades.
 - `MFA_REQUIRED=false` dispensa a verificação em duas etapas, para você entrar direto em todos os perfis. Em produção ela fica ligada.
 
-## 4. Suba a aplicação
+### 4. Suba a aplicação
 
 ```bash
 docker compose up --build
@@ -39,11 +55,11 @@ docker compose up --build
 
 A primeira vez demora alguns minutos, porque o Docker baixa as imagens e compila o projeto. Quando aparecer no terminal a linha `Dados de demonstração criados`, está pronto.
 
-## 5. Abra no navegador
+### 5. Abra no navegador
 
 Acesse **http://localhost:8080**.
 
-Todas as contas usam a senha **`Demo2027conneck`**.
+No Docker, todas as contas usam a senha **`Demo2027conneck`**. No Render, usam a senha que você definiu em `DEMO_PASSWORD`.
 
 | Perfil | E-mail | O que dá para ver |
 | --- | --- | --- |

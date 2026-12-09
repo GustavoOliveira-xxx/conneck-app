@@ -1,0 +1,90 @@
+import { ReactNode } from 'react'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { Pagina } from './components/ui'
+import { Papel, SessaoProvider, useSessao } from './lib/sessao'
+import { Conhecimento, Instituicoes } from './features/admin'
+import { AtividadeDetalhe, Atividades, DisciplinaDetalhe, Disciplinas, Historico } from './features/atividades'
+import { Calendario, ComunicadoDetalhe, Comunicados, Duvidas } from './features/comunicacao'
+import { Auditoria, Estrutura, TurmaDetalhe, Turmas, Usuarios } from './features/escola'
+import { Objetivos, PlanoEstudos } from './features/estudante'
+import { Inicio, Notificacoes, Preferencias, Sessoes } from './features/inicio'
+import { ModeracaoOportunidades, OportunidadeDetalhe, Oportunidades, OportunidadesAcademicas, ProcessoDetalhe } from './features/oportunidades'
+import { ProgressoCurricular, PtdDetalhe, Ptds } from './features/pedagogico'
+import { Ativar, Entrar, RecuperarSenha, RedefinirSenha, SolicitarIngresso } from './features/publico'
+import { Relatorios } from './features/relatorios'
+
+function Protegida() {
+  const { usuario, carregando } = useSessao()
+  if (carregando) return <div className="centro" aria-busy="true"><img src="/logo.png" alt="Carregando ConneCK" width={96} height={96} /></div>
+  if (!usuario) return <Navigate to="/entrar" replace />
+  return <Layout />
+}
+
+function Perfis({ p, children }: { p: Papel[]; children: ReactNode }) {
+  const { usuario } = useSessao()
+  if (!usuario || !p.includes(usuario.papel)) return <NaoEncontrada />
+  return <>{children}</>
+}
+
+function NaoEncontrada() {
+  return (
+    <Pagina titulo="Página não encontrada">
+      <p>O endereço não existe ou você não tem acesso a ele.</p>
+      <Link to="/" className="botao">Voltar ao início</Link>
+    </Pagina>
+  )
+}
+
+const G: Papel[] = ['GESTOR', 'SECRETARIA']
+const E: Papel[] = ['GESTOR', 'SECRETARIA', 'PROFESSOR', 'ALUNO']
+
+export default function App() {
+  return (
+    <SessaoProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/entrar" element={<Entrar />} />
+          <Route path="/recuperar-senha" element={<RecuperarSenha />} />
+          <Route path="/redefinir-senha/:token" element={<RedefinirSenha />} />
+          <Route path="/ativar/:token" element={<Ativar />} />
+          <Route path="/solicitar-ingresso" element={<SolicitarIngresso />} />
+          <Route element={<Protegida />}>
+            <Route path="/" element={<Inicio />} />
+            <Route path="/notificacoes" element={<Notificacoes />} />
+            <Route path="/calendario" element={<Calendario />} />
+            <Route path="/preferencias" element={<Preferencias />} />
+            <Route path="/sessoes" element={<Sessoes />} />
+            <Route path="/comunicados" element={<Perfis p={E}><Comunicados /></Perfis>} />
+            <Route path="/comunicados/:id" element={<Perfis p={E}><ComunicadoDetalhe /></Perfis>} />
+            <Route path="/duvidas" element={<Perfis p={['PROFESSOR', 'ALUNO']}><Duvidas /></Perfis>} />
+            <Route path="/disciplinas" element={<Perfis p={['PROFESSOR', 'ALUNO']}><Disciplinas /></Perfis>} />
+            <Route path="/disciplinas/:id" element={<Perfis p={['PROFESSOR', 'ALUNO']}><DisciplinaDetalhe /></Perfis>} />
+            <Route path="/atividades" element={<Perfis p={E}><Atividades /></Perfis>} />
+            <Route path="/atividades/:id" element={<Perfis p={E}><AtividadeDetalhe /></Perfis>} />
+            <Route path="/historico" element={<Perfis p={['ALUNO']}><Historico /></Perfis>} />
+            <Route path="/ptds" element={<Perfis p={['GESTOR', 'SECRETARIA', 'PROFESSOR']}><Ptds /></Perfis>} />
+            <Route path="/ptds/:id" element={<Perfis p={['GESTOR', 'SECRETARIA', 'PROFESSOR']}><PtdDetalhe /></Perfis>} />
+            <Route path="/progresso-curricular" element={<Perfis p={E}><ProgressoCurricular /></Perfis>} />
+            <Route path="/objetivos" element={<Perfis p={['ALUNO']}><Objetivos /></Perfis>} />
+            <Route path="/plano-de-estudos" element={<Perfis p={['ALUNO']}><PlanoEstudos /></Perfis>} />
+            <Route path="/oportunidades-academicas" element={<OportunidadesAcademicas />} />
+            <Route path="/oportunidades-academicas/:id" element={<ProcessoDetalhe />} />
+            <Route path="/oportunidades" element={<Oportunidades />} />
+            <Route path="/oportunidades/:id" element={<OportunidadeDetalhe />} />
+            <Route path="/relatorios" element={<Perfis p={['ADMIN_CK', 'GESTOR', 'SECRETARIA', 'PROFESSOR']}><Relatorios /></Perfis>} />
+            <Route path="/usuarios" element={<Perfis p={G}><Usuarios /></Perfis>} />
+            <Route path="/turmas" element={<Perfis p={G}><Turmas /></Perfis>} />
+            <Route path="/turmas/:id" element={<Perfis p={G}><TurmaDetalhe /></Perfis>} />
+            <Route path="/estrutura" element={<Perfis p={G}><Estrutura /></Perfis>} />
+            <Route path="/auditoria" element={<Perfis p={['ADMIN_CK', 'GESTOR']}><Auditoria /></Perfis>} />
+            <Route path="/admin/instituicoes" element={<Perfis p={['ADMIN_CK']}><Instituicoes /></Perfis>} />
+            <Route path="/admin/conhecimento" element={<Perfis p={['ADMIN_CK']}><Conhecimento /></Perfis>} />
+            <Route path="/admin/oportunidades" element={<Perfis p={['ADMIN_CK']}><ModeracaoOportunidades /></Perfis>} />
+            <Route path="*" element={<NaoEncontrada />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </SessaoProvider>
+  )
+}

@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: conneck
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/conneck}
+    username: ${DB_APP_USER:conneck_app}
+    password: ${DB_APP_PASSWORD:conneck_app}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+  flyway:
+    user: ${DB_OWNER_USER:conneck}
+    password: ${DB_OWNER_PASSWORD:conneck}
+    placeholders:
+      appRole: ${DB_APP_USER:conneck_app}
+  session:
+    jdbc:
+      initialize-schema: never
+      table-name: SPRING_SESSION
+    timeout: ${SESSION_TIMEOUT:8h}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      cookie:
+        name: CONNECK_SESSION
+        http-only: true
+        secure: ${COOKIE_SECURE:false}
+        same-site: strict
+conneck:
+  url-publica: ${PUBLIC_URL:http://localhost:5173}
+  mail-remetente: ${MAIL_FROM:nao-responda@conneck.local}
+  admin:
+    nome: ${CONNECK_ADMIN_NAME:Administrador CK}
+    email: ${CONNECK_ADMIN_EMAIL:}
+    senha: ${CONNECK_ADMIN_PASSWORD:}
+  mfa:
+    obrigatorio: ${MFA_REQUIRED:true}
+  push:
+    publica: ${VAPID_PUBLIC_KEY:}
+    privada: ${VAPID_PRIVATE_KEY:}
+    assunto: ${VAPID_SUBJECT:mailto:contato@conneck.local}
+logging:
+  level:
+    org.springframework.security: WARN

@@ -23,6 +23,11 @@ Resolução:
 - O envio de uma entrega exige conexão. Não há sincronização automática em segundo plano.
 - Conflitos: o servidor é a fonte da verdade. Se a entrega já foi enviada por outro dispositivo, o envio do rascunho é recusado com a mensagem correspondente e o rascunho permanece no dispositivo até ser descartado ou reenviado após pedido de reenvio.
 
+### AUD-023 e AUD-024: Senhor ConneCK
+
+- AUD-023: resolvido com a referência vetorial `apps/web/public/mascote.svg`, usada sem alterações de traço, cor ou proporção.
+- AUD-024: aplicações adotadas para o Senhor ConneCK: tela de entrada e telas públicas ao lado do logotipo, estados vazios, página não encontrada e dicas no início do aluno. A animação de flutuação respeita a preferência de movimento reduzido.
+
 ## Decisões técnicas registradas
 
 - DEC-002: acesso a dados com Spring JDBC (`JdbcClient`) e SQL explícito no lugar de Spring Data JPA. Motivo: consultas com filtros por perfil e RLS ficam explícitas e auditáveis, com menos camadas para um desenvolvimento individual. Flyway continua responsável pelo esquema.
@@ -45,6 +50,5 @@ Funcionalidades marcadas como versão posterior (FT-005, FT-006, FT-013, FT-069,
 
 ## Pendências que continuam abertas
 
-- AUD-023 e AUD-024: o personagem Mr. ConneCK não possui imagens de referência; ele não foi desenhado nem usado na interface.
 - AUD-022: a identidade visual ainda não está aprovada. Foram usados apenas os tokens de `docs/spec/identity/design-tokens.json` e o logotipo fornecido.
 - Textos de termos de uso e política de privacidade precisam ser redigidos pela CK antes do uso com dados reais.

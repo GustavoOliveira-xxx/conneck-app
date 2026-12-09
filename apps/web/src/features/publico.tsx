@@ -3,7 +3,7 @@ import { ReactNode, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { api, ApiError } from '../lib/api'
 import { useSessao, Usuario } from '../lib/sessao'
-import { Campo, ErroForm, useFormulario } from '../components/ui'
+import { Campo, ErroForm, Mascote, useFormulario } from '../components/ui'
 
 function Central({ titulo, children }: { titulo: string; children: ReactNode }) {
   useEffect(() => {
@@ -12,7 +12,10 @@ function Central({ titulo, children }: { titulo: string; children: ReactNode }) 
   return (
     <main className="centro">
       <div className="cartao cartao-central">
-        <img src="/logo.png" alt="ConneCK" className="logo" />
+        <div className="logo-par">
+          <img src="/logo.png" alt="ConneCK" className="logo" />
+          <Mascote tamanho={88} />
+        </div>
         <h1 style={{ textAlign: 'center' }}>{titulo}</h1>
         {children}
       </div>

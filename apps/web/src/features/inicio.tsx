@@ -5,7 +5,7 @@ import { fmtData, fmtDataHora, rotulo } from '../lib/formato'
 import { aplicarPreferencias, lerPreferencias, Preferencias as Prefs, salvarPreferencias } from '../lib/preferencias'
 import { useSessao } from '../lib/sessao'
 import { useDados } from '../lib/useDados'
-import { Aviso, Estado, Pagina, Selo, Tabela } from '../components/ui'
+import { Aviso, Estado, Fala, Pagina, Selo, Tabela } from '../components/ui'
 
 function Indicador({ valor, texto, href }: { valor: number; texto: string; href: string }) {
   return (
@@ -20,6 +20,13 @@ const FOCO: Record<string, string> = {
   HABITOS: 'Organize sua rotina, crie hábitos de estudo e descubra do que você gosta.',
   ENSINO_TECNICO: 'Conheça escolas técnicas e Institutos Federais e prepare-se para os processos seletivos.',
   ENSINO_SUPERIOR: 'Acompanhe ENEM, vestibulares, bolsas e oportunidades para o seu futuro.',
+}
+
+function dica(d: Linha) {
+  if (d.pendentes.length > 0) return `Você tem ${d.pendentes.length} ${d.pendentes.length === 1 ? 'atividade pendente' : 'atividades pendentes'}. Comece pela de prazo mais próximo e siga em frente!`
+  if (d.foco === 'HABITOS') return 'Tudo em dia! Um pouco de estudo todo dia vale mais que uma maratona na véspera.'
+  if (!d.objetivos) return 'Tudo em dia! Cadastre um objetivo e eu monto recomendações e um plano de estudos para você.'
+  return 'Tudo em dia! Confira seu plano de estudos e as revisões de hoje para manter o ritmo.'
 }
 
 export function Inicio() {
@@ -71,6 +78,7 @@ export function Inicio() {
         )}
         {d && d.papel === 'ALUNO' && (
           <>
+            <Fala>{dica(d)}</Fala>
             <div className="grade-3">
               <Indicador valor={d.pendentes.length} texto="Atividades pendentes" href="/atividades" />
               <Indicador valor={d.comunicados_nao_lidos} texto="Comunicados não lidos" href="/comunicados" />

@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
-import { Pagina } from './components/ui'
+import { Fala, Pagina } from './components/ui'
 import { Papel, SessaoProvider, useSessao } from './lib/sessao'
 import { Conhecimento, Instituicoes } from './features/admin'
 import { AtividadeDetalhe, Atividades, DisciplinaDetalhe, Disciplinas, Historico } from './features/atividades'
@@ -30,7 +30,7 @@ function Perfis({ p, children }: { p: Papel[]; children: ReactNode }) {
 function NaoEncontrada() {
   return (
     <Pagina titulo="Página não encontrada">
-      <p>O endereço não existe ou você não tem acesso a ele.</p>
+      <Fala>O endereço não existe ou você não tem acesso a ele. Que tal voltar ao início?</Fala>
       <Link to="/" className="botao">Voltar ao início</Link>
     </Pagina>
   )

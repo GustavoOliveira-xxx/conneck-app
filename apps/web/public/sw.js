@@ -1,5 +1,5 @@
-const CACHE = 'conneck-v1'
-const SHELL = ['/', '/index.html', '/logo.png', '/icon-192.png', '/manifest.webmanifest']
+const CACHE = 'conneck-v2'
+const SHELL = ['/', '/index.html', '/logo.png', '/mascote.svg', '/icon-192.png', '/manifest.webmanifest']
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()))

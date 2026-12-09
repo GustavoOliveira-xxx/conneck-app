@@ -47,11 +47,25 @@ export function Estado({ carregando, erro, vazio, mensagemVazia, acaoVazia, tent
   if (vazio)
     return (
       <div className="vazio">
+        <Mascote tamanho={64} />
         <p>{mensagemVazia || 'Nada por aqui ainda.'}</p>
         {acaoVazia}
       </div>
     )
   return <>{children}</>
+}
+
+export function Mascote({ tamanho = 96, parado }: { tamanho?: number; parado?: boolean }) {
+  return <img src="/mascote.svg" alt="" width={tamanho} height={tamanho} className={parado ? 'mascote' : 'mascote animado'} />
+}
+
+export function Fala({ children, tamanho = 72 }: { children: ReactNode; tamanho?: number }) {
+  return (
+    <div className="fala">
+      <Mascote tamanho={tamanho} />
+      <div className="balao">{children}</div>
+    </div>
+  )
 }
 
 type Opcao = { valor: string; rotulo: string }

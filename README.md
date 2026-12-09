@@ -2,7 +2,7 @@
 
 Plataforma educacional da Conscious Knowledge (CK) que integra a rotina escolar, a orientação acadêmica e as oportunidades profissionais dos estudantes, com ambientes independentes para cada instituição.
 
-A especificação completa está em `docs/spec` e as decisões de implementação em `docs/DECISOES.md`.
+A especificação completa está em `docs/spec` e as decisões de implementação em `docs/DECISOES.md`. Para ver a interface rodando com dados de demonstração, siga `docs/COMO_VER_A_INTERFACE.md`.
 
 ## Arquitetura
 

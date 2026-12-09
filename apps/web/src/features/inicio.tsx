@@ -5,13 +5,23 @@ import { fmtData, fmtDataHora, rotulo } from '../lib/formato'
 import { aplicarPreferencias, lerPreferencias, Preferencias as Prefs, salvarPreferencias } from '../lib/preferencias'
 import { useSessao } from '../lib/sessao'
 import { useDados } from '../lib/useDados'
+import { Contador } from '../components/efeitos'
+import { Icone } from '../components/icones'
 import { Aviso, Estado, Fala, Pagina, Selo, Tabela } from '../components/ui'
 
+const ICONE_INDICADOR: Record<string, string> = {
+  '/admin/instituicoes': 'predio', '/admin/oportunidades': 'moderacao', '/atividades': 'prancheta', '/comunicados': 'megafone',
+  '/calendario': 'calendario', '/objetivos': 'alvo', '/usuarios': 'usuarios', '/turmas': 'turmas', '/ptds': 'documento',
+  '/duvidas': 'conversa', '/oportunidades': 'maleta', '/disciplinas': 'livro', '/relatorios': 'relatorio', '/plano-de-estudos': 'plano',
+}
 function Indicador({ valor, texto, href }: { valor: number; texto: string; href: string }) {
+  const matiz = [...texto].reduce((a, c) => a + c.charCodeAt(0), 0) % 4
   return (
-    <Link to={href} className="cartao indicador">
-      <strong>{valor}</strong>
+    <Link to={href} className={'cartao indicador tilt matiz-' + matiz}>
+      <span className="indicador-icone"><Icone nome={ICONE_INDICADOR[href] || 'faisca'} tamanho={22} /></span>
+      <strong><Contador valor={Number(valor) || 0} /></strong>
       <span className="mudo">{texto}</span>
+      <span className="indicador-seta"><Icone nome="seta" tamanho={18} /></span>
     </Link>
   )
 }

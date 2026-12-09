@@ -1,25 +1,62 @@
 import QRCode from 'qrcode'
-import { ReactNode, useEffect, useState } from 'react'
+import { CSSProperties, ReactNode, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { api, ApiError } from '../lib/api'
 import { useSessao, Usuario } from '../lib/sessao'
-import { Campo, ErroForm, Mascote, useFormulario } from '../components/ui'
+import { FundoVivo } from '../components/efeitos'
+import { ARTES, Faiscas } from '../components/heroi'
+import { MascoteVivo } from '../components/mascote'
+import { Campo, ErroForm, useFormulario } from '../components/ui'
 
-function Central({ titulo, children }: { titulo: string; children: ReactNode }) {
+const SLIDES = Object.values(ARTES)
+
+function Vitrine() {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 6500)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <section className="vitrine" aria-label="Conheça o ConneCK">
+      {SLIDES.map((s, k) => (
+        <div key={s.arte} className={'vitrine-slide' + (k === i ? ' ativo' : '')} aria-hidden={k !== i}>
+          <img src={`/arte/${s.arte}.webp`} alt="" loading={k < 2 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      ))}
+      <div className="vitrine-veu" />
+      <Faiscas />
+      <img className="vitrine-logo" src="/marca/logo-transparente.webp" alt="ConneCK" />
+      <div className="vitrine-texto" key={i}>
+        <h2><span>{SLIDES[i].t1}</span> <b>{SLIDES[i].t2}</b></h2>
+        <p>{SLIDES[i].frase}</p>
+      </div>
+      <div className="vitrine-pontos" role="tablist" aria-label="Destaques">
+        {SLIDES.map((s, k) => (
+          <button key={s.arte} role="tab" aria-selected={k === i} aria-label={`${s.t1} ${s.t2}`} onClick={() => setI(k)} style={{ '--k': k } as CSSProperties} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Central({ titulo, children, largo }: { titulo: string; children: ReactNode; largo?: boolean }) {
   useEffect(() => {
     document.title = titulo + ' · ConneCK'
   }, [titulo])
   return (
-    <main className="centro">
-      <div className="cartao cartao-central">
-        <div className="logo-par">
-          <img src="/logo.png" alt="ConneCK" className="logo" />
-          <Mascote tamanho={88} />
+    <div className={'publico' + (largo ? ' largo' : '')}>
+      <FundoVivo />
+      {!largo && <Vitrine />}
+      <main className="publico-lado">
+        <div className="cartao cartao-central">
+          <div className="publico-mascote">
+            <MascoteVivo tamanho={largo ? 120 : 150} orbita />
+          </div>
+          <h1 className="publico-titulo">{titulo}</h1>
+          {children}
         </div>
-        <h1 style={{ textAlign: 'center' }}>{titulo}</h1>
-        {children}
-      </div>
-    </main>
+      </main>
+    </div>
   )
 }
 
@@ -154,14 +191,8 @@ export const RedefinirSenha = () => <DefinirSenha tipo="redefinicao" titulo="Nov
 export function SolicitarIngresso() {
   const form = useFormulario({ aceiteTermos: false })
   const [ok, setOk] = useState(false)
-  useEffect(() => {
-    document.title = 'Solicitar ingresso · ConneCK'
-  }, [])
   return (
-    <main className="centro">
-      <div className="cartao" style={{ width: 'min(760px, 100%)' }}>
-        <img src="/logo.png" alt="ConneCK" style={{ width: 72, height: 72, borderRadius: 16 }} />
-        <h1>Solicitar ingresso da instituição</h1>
+    <Central titulo="Solicitar ingresso da instituição" largo>
         {ok ? (
           <div className="pilha">
             <div className="alerta sucesso">Solicitação enviada. A equipe CK fará a análise e o representante receberá a resposta por e-mail.</div>
@@ -195,7 +226,6 @@ export function SolicitarIngresso() {
             </div>
           </form>
         )}
-      </div>
-    </main>
+    </Central>
   )
 }

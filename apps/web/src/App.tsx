@@ -16,7 +16,16 @@ import { Relatorios } from './features/relatorios'
 
 function Protegida() {
   const { usuario, carregando } = useSessao()
-  if (carregando) return <div className="centro" aria-busy="true"><img src="/logo.png" alt="Carregando ConneCK" width={96} height={96} /></div>
+  if (carregando)
+    return (
+      <div className="carregando-app" aria-busy="true">
+        <div className="carregando-app-logo">
+          <span className="anel a" /><span className="anel b" /><span className="anel c" />
+          <img src="/marca/logo-transparente.webp" alt="Carregando ConneCK" />
+        </div>
+        <p>Conectando<span className="pontos"><i>.</i><i>.</i><i>.</i></span></p>
+      </div>
+    )
   if (!usuario) return <Navigate to="/entrar" replace />
   return <Layout />
 }
@@ -30,8 +39,14 @@ function Perfis({ p, children }: { p: Papel[]; children: ReactNode }) {
 function NaoEncontrada() {
   return (
     <Pagina titulo="Página não encontrada">
-      <Fala>O endereço não existe ou você não tem acesso a ele. Que tal voltar ao início?</Fala>
-      <Link to="/" className="botao">Voltar ao início</Link>
+      <div className="nao-encontrada cartao">
+        <img src="/personagem/mascote-lupa.webp" alt="" />
+        <div>
+          <span className="codigo-404">404</span>
+          <Fala>Procurei por todo canto e não achei esse endereço. Talvez ele não exista ou você não tenha acesso. Que tal voltar ao início?</Fala>
+          <Link to="/" className="botao">Voltar ao início</Link>
+        </div>
+      </div>
     </Pagina>
   )
 }

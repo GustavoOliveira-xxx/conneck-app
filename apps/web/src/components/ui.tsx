@@ -1,20 +1,31 @@
 import { ReactNode, useEffect, useId, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { ApiError } from '../lib/api'
 import { rotulo } from '../lib/formato'
+import { ARTES, Heroi, ROTAS, TituloAnimado } from './heroi'
+import { Icone } from './icones'
+
+export { Fala, MascoteVivo } from './mascote'
 
 export function Pagina({ titulo, descricao, acao, children }: { titulo: string; descricao?: string; acao?: ReactNode; children: ReactNode }) {
+  const { pathname } = useLocation()
+  const arte = ROTAS[pathname] ? ARTES[ROTAS[pathname]] : null
   useEffect(() => {
     document.title = titulo + ' · ConneCK'
   }, [titulo])
   return (
     <>
-      <div className="cabecalho">
-        <div>
-          <h1>{titulo}</h1>
-          {descricao && <p>{descricao}</p>}
+      {arte ? (
+        <Heroi arte={arte} titulo={titulo} descricao={descricao} acao={acao} />
+      ) : (
+        <div className="cabecalho">
+          <div>
+            <TituloAnimado texto={titulo} />
+            {descricao && <p>{descricao}</p>}
+          </div>
+          {acao}
         </div>
-        {acao}
-      </div>
+      )}
       {children}
     </>
   )
@@ -31,15 +42,18 @@ export function Estado({ carregando, erro, vazio, mensagemVazia, acaoVazia, tent
 }) {
   if (carregando)
     return (
-      <div aria-busy="true" aria-label="Carregando">
-        <div className="esqueleto" style={{ width: '60%' }} />
-        <div className="esqueleto" />
-        <div className="esqueleto" style={{ width: '80%' }} />
+      <div className="carregando" aria-busy="true" aria-label="Carregando">
+        <div className="carregando-orbita"><span /><span /><span /></div>
+        <div className="carregando-linhas">
+          <div className="esqueleto" style={{ width: '60%' }} />
+          <div className="esqueleto" />
+          <div className="esqueleto" style={{ width: '80%' }} />
+        </div>
       </div>
     )
   if (erro)
     return (
-      <div className="alerta erro" role="alert">
+      <div className="alerta erro tremer" role="alert">
         <p>{erro}</p>
         {tentar && <button className="botao secundario pequeno" onClick={tentar}>Tentar novamente</button>}
       </div>
@@ -47,25 +61,14 @@ export function Estado({ carregando, erro, vazio, mensagemVazia, acaoVazia, tent
   if (vazio)
     return (
       <div className="vazio">
-        <Mascote tamanho={64} />
+        <div className="vazio-arte">
+          <img src="/personagem/mascote-lupa.webp" alt="" decoding="async" />
+        </div>
         <p>{mensagemVazia || 'Nada por aqui ainda.'}</p>
         {acaoVazia}
       </div>
     )
   return <>{children}</>
-}
-
-export function Mascote({ tamanho = 96, parado }: { tamanho?: number; parado?: boolean }) {
-  return <img src="/mascote.svg" alt="" width={tamanho} height={tamanho} className={parado ? 'mascote' : 'mascote animado'} />
-}
-
-export function Fala({ children, tamanho = 72 }: { children: ReactNode; tamanho?: number }) {
-  return (
-    <div className="fala">
-      <Mascote tamanho={tamanho} />
-      <div className="balao">{children}</div>
-    </div>
-  )
 }
 
 type Opcao = { valor: string; rotulo: string }
@@ -184,7 +187,7 @@ export function Modal({ titulo, aberto, fechar, children }: { titulo: string; ab
       <div className="modal" role="dialog" aria-modal="true" aria-label={titulo} ref={ref}>
         <div className="cabecalho" style={{ marginBottom: 12 }}>
           <h2>{titulo}</h2>
-          <button className="botao terciario" onClick={fechar} aria-label="Fechar">Fechar</button>
+          <button className="botao terciario fechar-modal" onClick={fechar} aria-label="Fechar"><Icone nome="fechar" /></button>
         </div>
         {children}
       </div>
@@ -200,7 +203,7 @@ const CORES: Record<string, string> = {
 }
 
 export function Selo({ valor, texto }: { valor?: string | null; texto?: string }) {
-  return <span className={'selo ' + (CORES[valor || ''] || '')}>{texto ?? rotulo(valor)}</span>
+  return <span className={'selo ' + (CORES[valor || ''] || '')}><i aria-hidden="true" />{texto ?? rotulo(valor)}</span>
 }
 
 export function Abas({ abas, atual, mudar }: { abas: [string, string][]; atual: string; mudar: (v: string) => void }) {
@@ -229,11 +232,10 @@ export function Tabela({ colunas, children }: { colunas: string[]; children: Rea
 export function Aviso({ texto, tipo = 'sucesso', fechar }: { texto: string | null; tipo?: string; fechar?: () => void }) {
   if (!texto) return null
   return (
-    <div className={'alerta ' + tipo} role="status">
-      <div className="linha" style={{ justifyContent: 'space-between' }}>
-        <span className="texto-pre">{texto}</span>
-        {fechar && <button className="botao terciario pequeno" onClick={fechar}>Ok</button>}
-      </div>
+    <div className={'alerta aviso-vivo ' + tipo} role="status">
+      {tipo === 'sucesso' && <img className="aviso-mascote" src="/personagem/mascote-confirmado.webp" alt="" />}
+      <span className="texto-pre aviso-texto">{texto}</span>
+      {fechar && <button className="botao terciario pequeno" onClick={fechar}>Ok</button>}
     </div>
   )
 }

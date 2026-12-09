@@ -4,6 +4,7 @@ import { api, ApiError, Linha } from '../lib/api'
 import { DIAS, fmtData, hojeIso, NIVEIS, rotulo } from '../lib/formato'
 import { useDados } from '../lib/useDados'
 import { Aviso, Estado, Pagina, Selo, Tabela } from '../components/ui'
+import { comemorar } from '../components/efeitos'
 
 export function Objetivos() {
   const rec = useDados<Linha>('/estudante/recomendacoes')
@@ -11,7 +12,7 @@ export function Objetivos() {
   const [aberto, setAberto] = useState<Linha | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
   const recarregar = () => { rec.recarregar(); obj.recarregar() }
-  const definir = (processoId: string) => api.post('/estudante/objetivos', { processoId }).then(() => { setMsg('Objetivo definido. Faça o diagnóstico para personalizar seu plano.'); recarregar() }).catch((e: ApiError) => setMsg(e.message))
+  const definir = (processoId: string) => api.post('/estudante/objetivos', { processoId }).then(() => { setMsg('Objetivo definido. Faça o diagnóstico para personalizar seu plano.'); comemorar('Objetivo definido! Rumo à aprovação!'); recarregar() }).catch((e: ApiError) => setMsg(e.message))
   return (
     <Pagina titulo="Objetivos e recomendações" descricao="Escolha aonde quer chegar e veja o que precisa estudar.">
       <Aviso texto={msg} fechar={() => setMsg(null)} />
@@ -122,7 +123,7 @@ export function PlanoEstudos() {
     .then(() => setMsg({ t: 'Disponibilidade salva.', tipo: 'sucesso' })).catch((e: ApiError) => setMsg({ t: e.message, tipo: 'erro' }))
   const gerar = () => api.put('/estudante/disponibilidade', [1, 2, 3, 4, 5, 6, 7].map((d) => ({ diaSemana: d, minutos: minutos[d] || 0 })))
     .then(() => api.post<Linha>(`/estudante/plano/gerar?dias=${dias}`))
-    .then((r) => { setMsg({ t: `Plano reorganizado com ${r.itens} sessões de estudo. Estudos já concluídos foram mantidos.`, tipo: 'sucesso' }); plano.recarregar() })
+    .then((r) => { setMsg({ t: `Plano reorganizado com ${r.itens} sessões de estudo. Estudos já concluídos foram mantidos.`, tipo: 'sucesso' }); comemorar('Plano de estudos pronto!'); plano.recarregar() })
     .catch((e: ApiError) => setMsg({ t: e.message, tipo: 'erro' }))
   const marcar = (i: Linha, status: string) => api.put(`/estudante/plano/${i.id}`, { status, nivel: status === 'CONCLUIDO' ? nivel[i.id] ?? null : null }).then(() => { plano.recarregar(); revisao.recarregar() })
   const porDia: Record<string, Linha[]> = {}

@@ -6,6 +6,7 @@ import { lerRascunho, salvarRascunho } from '../lib/rascunhos'
 import { useSessao } from '../lib/sessao'
 import { useDados } from '../lib/useDados'
 import { Abas, Aviso, Campo, ErroForm, Estado, Modal, opcoesDe, Pagina, Selo, Tabela, useFormulario } from '../components/ui'
+import { comemorar } from '../components/efeitos'
 import { ListaComunicados, ListaDuvidas, NovoComunicado, useVinculos } from './comunicacao'
 
 export function Anexos({ tipo, donoId, editavel }: { tipo: string; donoId: string; editavel: boolean }) {
@@ -295,6 +296,7 @@ function MinhaEntrega({ atividade: a, recarregar }: { atividade: Linha; recarreg
       await api.post(`/atividades/${a.id}/entrega`, { texto })
       salvarRascunho(chave, '')
       setMsg('Entrega enviada.')
+      comemorar('Entrega enviada! Mandou bem!')
       recarregar()
     } catch (x) {
       setErro((x as ApiError).message)

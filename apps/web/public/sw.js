@@ -1,4 +1,4 @@
-const CACHE = 'conneck-v3'
+const CACHE = 'conneck-v4'
 const SHELL = ['/', '/index.html', '/logo.png', '/mascote.svg', '/marca/logo-mini.webp', '/marca/logo-transparente.webp', '/icon-192.png', '/manifest.webmanifest']
 
 self.addEventListener('install', (e) => {

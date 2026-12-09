@@ -1,0 +1,164 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "Conneck",
+  "mode": "dark",
+  "color": {
+    "primary": {
+      "base": {
+        "$value": "#080808",
+        "$description": "Base da identidade visual e elementos principais."
+      },
+      "variant-1": {
+        "$value": "#FFFFFF",
+        "$description": "Contraste, clareza e identidade monocromática."
+      }
+    },
+    "secondary": {
+      "base": {
+        "$value": "#079FE8",
+        "$description": "Cor característica do produto, elementos interativos e identidade visual."
+      },
+      "variant-1": {
+        "$value": "#0075B5",
+        "$description": "Botões com texto branco, links no tema claro e estados ativos."
+      }
+    },
+    "accent": {
+      "base": {
+        "$value": "#38BDF8",
+        "$description": "Destaques, indicadores de progresso e elementos de conexão."
+      },
+      "variant-1": {
+        "$value": "#0284C7",
+        "$description": "Bordas, estados interativos e elementos gráficos."
+      },
+      "variant-2": {
+        "$value": "#85E5FF",
+        "$description": "Brilhos, orbes de energia, ilustrações e animações."
+      }
+    },
+    "neutral": {
+      "tinta": {
+        "$value": "#080808",
+        "$description": "Fundo principal"
+      },
+      "noite": {
+        "$value": "#101114",
+        "$description": "Superfícies"
+      },
+      "noite-2": {
+        "$value": "#120b1b",
+        "$description": "Cartões"
+      },
+      "noite-3": {
+        "$value": "#1c1029",
+        "$description": "Superfícies elevadas"
+      },
+      "texto": {
+        "$value": "#f3edf7",
+        "$description": "Texto principal"
+      },
+      "texto-secundario": {
+        "$value": "#b9aec6",
+        "$description": "Texto de apoio"
+      }
+    },
+    "semantic": {
+      "sucesso": {
+        "$value": "#16fea9",
+        "$description": "Confirmações"
+      },
+      "aviso": {
+        "$value": "#db9d00",
+        "$description": "Alertas"
+      },
+      "erro": {
+        "$value": "#ff0000",
+        "$description": "Erros"
+      },
+      "informacao": {
+        "$value": "#38BDF8",
+        "$description": "Informações"
+      }
+    }
+  },
+  "typography": {
+    "heading": {
+      "fontFamily": {
+        "$value": "Inter"
+      }
+    },
+    "body": {
+      "fontFamily": {
+        "$value": "Sora"
+      }
+    },
+    "mono": {
+      "fontFamily": {
+        "$value": "JetBrains Mono"
+      }
+    },
+    "scale": {
+      "$value": [
+        12,
+        14,
+        16,
+        20,
+        25,
+        31,
+        39,
+        49
+      ]
+    }
+  },
+  "radius": {
+    "sm": {
+      "$value": "11px"
+    },
+    "md": {
+      "$value": "22px"
+    },
+    "lg": {
+      "$value": "33px"
+    },
+    "pill": {
+      "$value": "999px"
+    }
+  },
+  "spacing": {
+    "$value": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ]
+  },
+  "shadow": {
+    "description": {
+      "$value": "Sombras discretas e naturais, utilizadas para indicar profundidade, elevação e hierarquia. Evitar sombras excessivamente longas, pesadas ou coloridas. Brilhos azuis poderão ser utilizados pontualmente em ilustrações, orbes e elementos especiais da identidade visual, sem comprometer a legibilidade."
+    }
+  },
+  "motion": {
+    "easing": {
+      "$value": "cubic-bezier(0.22, 0.8, 0.2, 1)"
+    },
+    "duration": {
+      "fast": {
+        "$value": "150ms"
+      },
+      "base": {
+        "$value": "250ms"
+      },
+      "slow": {
+        "$value": "400ms"
+      }
+    },
+    "description": {
+      "$value": "Animações dinamiccas, rápidas e funcionais, utilizando preferencialmente transform e opacity. Transições de interface entre 150 e 250 ms, com aceleração e desaceleração naturais. O Senhor ConneCK poderá possuir animações vetoriais de expressão, boas-vindas, carregamento, confirmação e orientação. Respeitar prefers-reduced-motion e permitir redução de animações. Evitar efeitos piscantes, movimentos excessivos e reprodução contínua que cause distração."
+    }
+  }
+}

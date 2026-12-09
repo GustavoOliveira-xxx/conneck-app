@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: conneck
+      POSTGRES_USER: conneck
+      POSTGRES_PASSWORD: conneck
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+      - ./infra/postgres-init.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U conneck"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/conneck
+      DB_OWNER_USER: conneck
+      DB_OWNER_PASSWORD: conneck
+      DB_APP_USER: conneck_app
+      DB_APP_PASSWORD: conneck_app
+      PUBLIC_URL: http://localhost:8080
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      CONNECK_ADMIN_EMAIL: ${CONNECK_ADMIN_EMAIL:-}
+      CONNECK_ADMIN_PASSWORD: ${CONNECK_ADMIN_PASSWORD:-}
+      MFA_REQUIRED: ${MFA_REQUIRED:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Demo2027conneck}
+
+volumes:
+  dados:

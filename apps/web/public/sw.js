@@ -1,5 +1,6 @@
-const CACHE = 'conneck-v4'
-const SHELL = ['/', '/index.html', '/logo.png', '/mascote.svg', '/marca/logo-mini.webp', '/marca/logo-transparente.webp', '/icon-192.png', '/manifest.webmanifest']
+// A raiz é a página de apresentação (/inicio/), sempre buscada na rede; o pré-cache guarda só o app.
+const CACHE = 'conneck-v5'
+const SHELL = ['/index.html', '/logo.png', '/mascote.svg', '/marca/logo-mini.webp', '/marca/logo-transparente.webp', '/icon-192.png', '/manifest.webmanifest']
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()))

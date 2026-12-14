@@ -20,7 +20,7 @@ export const ARTES: Record<string, Arte> = {
 }
 
 export const ROTAS: Record<string, string> = {
-  '/': 'boas-vindas',
+  '/painel': 'boas-vindas',
   '/calendario': 'calendario',
   '/notificacoes': 'comunicados',
   '/comunicados': 'comunicados',

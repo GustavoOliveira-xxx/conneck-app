@@ -3,7 +3,7 @@
   "short_name": "ConneCK",
   "description": "Rotina escolar, orientação acadêmica e oportunidades em um só lugar.",
   "lang": "pt-BR",
-  "start_url": "/",
+  "start_url": "/painel",
   "scope": "/",
   "display": "standalone",
   "background_color": "#080808",

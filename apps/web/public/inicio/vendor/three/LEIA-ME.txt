@@ -1,0 +1,3 @@
+three.js r187 (licença MIT, em LICENSE.txt), só com os arquivos que a página inicial usa.
+Única alteração: nos complementos (addons) o import 'three' aponta para '../../three.module.js',
+porque a política de segurança do app não permite o mapa de importação embutido no HTML.

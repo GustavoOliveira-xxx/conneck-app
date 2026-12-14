@@ -10,7 +10,7 @@ import { Assistente } from './mascote'
 type Item = [string, string, Papel[]]
 
 const ICONES: Record<string, string> = {
-  '/': 'inicio', '/calendario': 'calendario', '/notificacoes': 'sino', '/comunicados': 'megafone', '/duvidas': 'conversa',
+  '/painel': 'inicio', '/calendario': 'calendario', '/notificacoes': 'sino', '/comunicados': 'megafone', '/duvidas': 'conversa',
   '/disciplinas': 'livro', '/atividades': 'prancheta', '/historico': 'historico', '/ptds': 'documento', '/objetivos': 'alvo',
   '/plano-de-estudos': 'plano', '/oportunidades-academicas': 'capelo', '/oportunidades': 'maleta', '/progresso-curricular': 'grafico',
   '/relatorios': 'relatorio', '/usuarios': 'usuarios', '/turmas': 'turmas', '/estrutura': 'camadas', '/auditoria': 'escudo',
@@ -26,7 +26,7 @@ const TODOS: Papel[] = ['ADMIN_CK', ...ESCOLA]
 
 const MENU: [string, Item[]][] = [
   ['Geral', [
-    ['/', 'Início', TODOS],
+    ['/painel', 'Início', TODOS],
     ['/calendario', 'Calendário', TODOS],
     ['/notificacoes', 'Notificações', TODOS],
   ]],
@@ -86,7 +86,7 @@ export function Layout() {
       <a href="#conteudo" className="pular">Pular para o conteúdo</a>
       <div className={'veu' + (aberto ? ' visivel' : '')} onClick={() => setAberto(false)} aria-hidden="true" />
       <nav className={'lateral' + (aberto ? ' aberta' : '')} aria-label="Menu principal">
-        <Link to="/" className="marca">
+        <Link to="/painel" className="marca">
           <span className="marca-logo"><img src="/marca/logo-mini.webp" alt="" /></span>
           <span className="marca-nome">Conne<b>CK</b></span>
         </Link>
@@ -98,7 +98,7 @@ export function Layout() {
               <div key={grupo} className="grupo-menu">
                 <div className="grupo">{grupo}</div>
                 {visiveis.map(([href, texto], k) => (
-                  <NavLink key={href} to={href} end={href === '/'} className="item" style={{ animationDelay: k * 40 + 'ms' }}>
+                  <NavLink key={href} to={href} end={href === '/painel'} className="item" style={{ animationDelay: k * 40 + 'ms' }}>
                     <span className="item-icone"><Icone nome={ICONES[href]} tamanho={19} /></span>
                     <span className="item-texto">{texto}</span>
                   </NavLink>

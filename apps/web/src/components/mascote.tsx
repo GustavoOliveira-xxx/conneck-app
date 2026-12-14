@@ -174,7 +174,7 @@ export function Fala({ children, tamanho = 84 }: { children: ReactNode; tamanho?
 }
 
 const DICAS: Record<string, string[]> = {
-  '/': ['Bem-vindo! Use o menu ao lado para navegar. Eu fico aqui com dicas para cada tela.', 'Os cartões do início levam direto para o que precisa da sua atenção.'],
+  '/painel': ['Bem-vindo! Use o menu ao lado para navegar. Eu fico aqui com dicas para cada tela.', 'Os cartões do início levam direto para o que precisa da sua atenção.'],
   '/atividades': ['Seu rascunho fica salvo enquanto você escreve. Pode fechar e voltar depois sem perder nada.', 'Atividades atrasadas ainda podem ser entregues, mas ficam marcadas como atrasadas.'],
   '/calendario': ['No calendário aparecem provas, prazos de atividades e até os seus estudos planejados.'],
   '/plano-de-estudos': ['Informe quando você tem tempo livre e eu organizo sessões de 40 minutos para você.', 'Marque as sessões concluídas: as revisões são reagendadas automaticamente.'],

@@ -24,6 +24,17 @@ export function SessaoProvider({ children }: { children: ReactNode }) {
     window.addEventListener('conneck:sessao-expirada', expirar)
     return () => window.removeEventListener('conneck:sessao-expirada', expirar)
   }, [recarregar])
+  // Marca no aparelho que há sessão aberta: a página de apresentação (public/inicio/sessao.js)
+  // só consulta o servidor, e leva direto ao painel, quando a marca existe.
+  useEffect(() => {
+    if (carregando) return
+    try {
+      if (usuario) localStorage.setItem('conneck.sessao', '1')
+      else localStorage.removeItem('conneck.sessao')
+    } catch {
+      /* sem armazenamento local */
+    }
+  }, [usuario, carregando])
   const sair = async () => {
     await api.post('/auth/sair').catch(() => undefined)
     setUsuario(null)

@@ -73,11 +73,11 @@ export function Entrar() {
   useEffect(() => {
     if (etapa?.uri) QRCode.toDataURL(etapa.uri, { margin: 1, width: 200 }).then(setQr)
   }, [etapa])
-  if (usuario) return <Navigate to="/" replace />
+  if (usuario) return <Navigate to="/painel" replace />
   const concluir = (r: Resposta) => {
     if (r.etapa === 'OK' && r.usuario) {
       definir(r.usuario)
-      navegar('/')
+      navegar('/painel')
     } else setEtapa(r)
   }
   if (etapa)

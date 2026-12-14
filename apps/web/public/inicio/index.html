@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConneCK · Conexões que acendem</title>
+<meta name="description" content="ConneCK, da Conscious Knowledge: a plataforma educacional que liga a rotina escolar, a orientação acadêmica e as oportunidades profissionais dos estudantes, com um ambiente isolado para cada escola.">
+<meta name="theme-color" content="#eef4fb">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ConneCK">
+<meta property="og:title" content="ConneCK · Conexões que acendem">
+<meta property="og:description" content="Rotina escolar, orientação acadêmica e oportunidades profissionais num só lugar, com um ambiente isolado para cada escola. Gratuito, da Conscious Knowledge.">
+<meta property="og:image" content="/inicio/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo do ConneCK ao lado do título Conexões que acendem">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/inicio/sessao.js"></script>
+<link rel="preload" href="/inicio/fontes/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/inicio/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/inicio/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Intro: o choque que liga a marca -->
+<div class="intro" id="intro">
+  <div class="intro-fundo" aria-hidden="true"></div>
+  <svg class="intro-raio" id="intro-raio" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path class="r-halo" d=""/><path class="r-nucleo" d=""/>
+  </svg>
+  <div class="intro-flash" aria-hidden="true"></div>
+  <div class="intro-logo" aria-hidden="true">
+    <svg class="intro-faiscas" id="intro-faiscas" viewBox="-200 -200 400 400"></svg>
+    <img src="/inicio/conneck.webp" alt="" width="877" height="900">
+  </div>
+  <p class="intro-legenda" aria-hidden="true"><span>Ligando as conexões</span></p>
+  <button class="intro-pular" type="button">Pular introdução</button>
+</div>
+
+<canvas id="cena" class="cena" aria-hidden="true"></canvas>
+<div class="cena-reserva" aria-hidden="true"></div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor-ponto"></span><span class="cursor-anel"></span></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="ConneCK, início">
+    <img src="/inicio/conneck.webp" alt="Logotipo do ConneCK" width="877" height="900">
+    <span>Conne<b>CK</b></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções da página">
+    <a href="#jornada">Jornada</a>
+    <a href="#escolas">Escolas</a>
+    <a href="#modulos">Módulos</a>
+    <a href="#mascote">Mascote</a>
+    <a href="#oportunidades">Oportunidades</a>
+    <a href="#perfis">Perfis</a>
+  </nav>
+  <div class="topo-acoes">
+    <a class="btn btn-fantasma mag acao-app" href="/entrar"><span>Entrar</span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- HERO -->
+  <section class="heroi" id="inicio" aria-labelledby="heroi-titulo">
+    <div class="heroi-reserva" aria-hidden="true"><img src="/inicio/conneck.webp" alt="" width="877" height="900"></div>
+    <div class="heroi-texto">
+      <p class="rotulo rotulo-heroi"><span class="pulso" aria-hidden="true"></span>Plataforma educacional da Conscious Knowledge</p>
+      <h1 id="heroi-titulo" class="heroi-titulo"><span class="linha">Conexões</span> <span class="linha">que <em>acendem</em>.</span></h1>
+      <p class="heroi-sub">O ConneCK liga a rotina escolar, a orientação acadêmica e as oportunidades profissionais de cada estudante. E cada escola tem o seu próprio ambiente, isolado das outras.</p>
+      <div class="heroi-acoes">
+        <a class="btn btn-primario mag acao-app" href="/solicitar-ingresso"><span>Solicitar ingresso</span><i aria-hidden="true"></i></a>
+        <a class="btn btn-contorno mag acao-app" href="/entrar"><span>Experimentar</span></a>
+      </div>
+      <p class="heroi-dica" aria-hidden="true"><span class="dica-mouse"></span>Passe o cursor pela rede: a corrente vem até você.</p>
+    </div>
+    <a class="heroi-rolar" href="#jornada"><span>Siga a corrente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="faixa" aria-label="Recursos do ConneCK">
+    <div class="faixa-trilho">
+      <ul class="faixa-lista">
+        <li>Atividades e entregas</li><li>Comunicados com ciência</li><li>Calendário acadêmico</li><li>Plano de estudos</li><li>Diagnóstico de conhecimentos</li><li>Mural de oportunidades</li><li>Relatórios em PDF, XLSX e CSV</li><li>Entrada com MFA</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- JORNADA (fixada) -->
+  <section class="jornada" id="jornada" aria-labelledby="jornada-titulo">
+    <div class="jornada-palco">
+      <header class="jornada-cab">
+        <p class="rotulo">O caminho do estudante</p>
+        <h2 id="jornada-titulo">Da sala de aula até a primeira oportunidade.</h2>
+      </header>
+      <ol class="jornada-passos">
+        <li class="passo" data-passo="0">
+          <span class="passo-num">01</span>
+          <h3>Rotina escolar</h3>
+          <p>Atividades com prazos, entregas, correções com devolutiva e pedidos de reenvio. Materiais da turma, comunicados com confirmação de ciência e o calendário acadêmico no mesmo lugar.</p>
+          <ul class="chips"><li>Atividades pendentes</li><li>Materiais</li><li>Comunicados</li><li>Calendário</li></ul>
+        </li>
+        <li class="passo" data-passo="1">
+          <span class="passo-num">02</span>
+          <h3>Orientação acadêmica</h3>
+          <p>O estudante define objetivos, faz o diagnóstico de conhecimentos e recebe um plano de estudos conforme a sua disponibilidade. Um motor de recomendações próprio, que explica o porquê de cada sugestão, aponta o que revisar.</p>
+          <ul class="chips"><li>Objetivos</li><li>Diagnóstico</li><li>Plano de estudos</li><li>Revisão</li></ul>
+        </li>
+        <li class="passo" data-passo="2">
+          <span class="passo-num">03</span>
+          <h3>Oportunidade profissional</h3>
+          <p>Estágios, cursos e processos seletivos num mural moderado pela CK, filtrado pela etapa escolar e pela elegibilidade. Dá para salvar favoritos, e as vagas saem do ar sozinhas quando o prazo termina.</p>
+          <ul class="chips"><li>Estágios</li><li>Cursos</li><li>Processos seletivos</li><li>Favoritos</li></ul>
+        </li>
+      </ol>
+      <div class="jornada-trilha" aria-hidden="true">
+        <span class="trilha-linha"><i></i></span>
+        <span class="trilha-ponto" data-p="0">Rotina</span>
+        <span class="trilha-ponto" data-p="1">Orientação</span>
+        <span class="trilha-ponto" data-p="2">Oportunidade</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCOLAS ISOLADAS (fixada) -->
+  <section class="escolas" id="escolas" aria-labelledby="escolas-titulo">
+    <div class="escolas-palco">
+      <div class="escolas-texto">
+        <p class="rotulo">Cada escola, seu ambiente</p>
+        <h2 id="escolas-titulo">Conexões por dentro. Vidro por fora.</h2>
+        <p>Cada instituição entra no ConneCK com um ambiente independente. Turmas, entregas, comunicados e relatórios de uma escola nunca aparecem para outra: o isolamento é aplicado no próprio banco de dados, em cada consulta.</p>
+        <p class="escolas-nota"><span class="pulso" aria-hidden="true"></span>Tente levar a corrente de uma cúpula para outra.</p>
+      </div>
+      <svg class="escolas-reserva" viewBox="0 0 600 220" aria-hidden="true">
+        <g fill="none" stroke-width="2.5"><path d="M30 190a80 80 0 0 1 160 0z" stroke="#079fe8"/><path d="M220 190a80 80 0 0 1 160 0z" stroke="#0bb3d9"/><path d="M410 190a80 80 0 0 1 160 0z" stroke="#6d78f0"/></g>
+        <g fill="#0075b5"><circle cx="85" cy="160" r="9"/><circle cx="135" cy="150" r="7"/><circle cx="110" cy="130" r="8"/><circle cx="275" cy="158" r="8"/><circle cx="325" cy="140" r="9"/><circle cx="470" cy="150" r="8"/><circle cx="515" cy="160" r="7"/><circle cx="492" cy="128" r="8"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MÓDULOS -->
+  <section class="modulos" id="modulos" aria-labelledby="modulos-titulo">
+    <div class="sec-cab">
+      <p class="rotulo">Módulos</p>
+      <h2 id="modulos-titulo">Tudo que a escola usa, ligado no mesmo circuito.</h2>
+      <p class="sec-sub">Passe o cursor e veja cada módulo acender.</p>
+    </div>
+    <ul class="grade-modulos">
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5h6v3H9zM8 4H5v17h14V4h-3M8.5 13l2.5 2.5 4.5-5"/></svg><h3>Atividades</h3><p>Publicação, entregas, correções com devolutiva, reenvios e materiais. O rascunho da entrega fica salvo no aparelho enquanto o aluno escreve.</p></li>
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg><h3>Comunicação</h3><p>Comunicados com confirmação de ciência, avisos por disciplina, central de notificações e notificações Web Push.</p></li>
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M7 14h3M7 17h6"/></svg><h3>Calendário e agenda</h3><p>Calendário acadêmico integrado, agenda pessoal do estudante e rotinas de estudo.</p></li>
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8M12 17.2v.3"/></svg><h3>Dúvidas pedagógicas</h3><p>Uma central onde o estudante pergunta e o professor responde, ligada à disciplina.</p></li>
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11l5 5v11H4zM15 4v5h5M8 13h8M8 17h6"/></svg><h3>Pedagógico</h3><p>Conteúdos trabalhados em aula, planos de ensino com versões e validação, e uma base de conteúdos e competências.</p></li>
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8-4.2-4.1 5.8-.8z"/></svg><h3>Estudante</h3><p>Objetivos, diagnóstico, plano de estudos, revisão e um motor de recomendações próprio e explicável.</p></li>
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM8.5 8V4.8h7V8M3 13.5h18"/></svg><h3>Oportunidades</h3><p>Mural com moderação da CK, filtro por elegibilidade, favoritos e expiração automática depois do prazo.</p></li>
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Relatórios</h3><p>Relatórios da instituição, das atividades e do engajamento, com exportação em PDF, XLSX e CSV.</p></li>
+      <li class="modulo"><svg class="mod-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3M4 11h16v10H4zM12 15v2.5"/></svg><h3>Entrada segura</h3><p>Autenticação em dois fatores por aplicativo autenticador, obrigatória para os perfis administrativos, e sessões que podem ser revogadas.</p></li>
+    </ul>
+  </section>
+
+  <!-- SENHOR CONNECK EM 3D -->
+  <section class="mascote" id="mascote" aria-labelledby="mascote-titulo">
+    <div class="mascote-palco">
+      <div class="mascote-texto">
+        <p class="rotulo"><span class="pulso" aria-hidden="true"></span>O mascote em 3D</p>
+        <h2 id="mascote-titulo">O Senhor ConneCK, agora com volume.</h2>
+        <p class="sec-sub">O mesmo rosto que dá dicas em cada tela do app, montado camada por camada a partir do desenho original: cabelo, pele, olhos, sobrancelhas, nariz e boca. Escolha um humor, passe o cursor e clique nele.</p>
+        <div class="humores" role="group" aria-label="Humor do Senhor ConneCK">
+          <button type="button" class="humor ativo" data-humor="feliz" aria-pressed="true">Feliz</button>
+          <button type="button" class="humor" data-humor="pensando" aria-pressed="false">Pensando</button>
+          <button type="button" class="humor" data-humor="surpreso" aria-pressed="false">Surpreso</button>
+          <button type="button" class="humor" data-humor="falando" aria-pressed="false">Falando</button>
+        </div>
+        <p class="mascote-nota">De frente ele é o desenho; ao girar, ganha volume.</p>
+      </div>
+      <div class="mascote-quadro">
+        <div class="mascote-halo" aria-hidden="true"></div>
+        <img class="mascote-reserva" src="/inicio/senhor-conneck.webp" alt="Senhor ConneCK, o mascote do ConneCK, sorrindo" width="720" height="720" loading="lazy" decoding="async">
+        <canvas class="mascote-canvas" aria-hidden="true"></canvas>
+        <div class="mascote-sombra" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPORTUNIDADES -->
+  <section class="mural" id="oportunidades" aria-labelledby="mural-titulo">
+    <div class="sec-cab mural-cab">
+      <div>
+        <p class="rotulo">Mural de oportunidades</p>
+        <h2 id="mural-titulo">As oportunidades caem no lugar certo.</h2>
+        <p class="sec-sub">A escola envia, a CK modera, o estudante encontra o que combina com a sua etapa. Arraste os cartões: eles voltam para o mural.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar oportunidades">
+        <button type="button" class="filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="filtro" data-filtro="estagio" aria-pressed="false">Estágios</button>
+        <button type="button" class="filtro" data-filtro="curso" aria-pressed="false">Cursos</button>
+        <button type="button" class="filtro" data-filtro="processo" aria-pressed="false">Processos seletivos</button>
+      </div>
+    </div>
+    <div class="quadro" id="quadro">
+      <article class="op" data-tipo="estagio"><div class="op-corpo">
+        <span class="op-tipo">Estágio</span>
+        <h3>Estágio em laboratório de informática</h3>
+        <p>Ensino Médio · meio período</p>
+        <div class="op-rodape"><span class="selo">Moderada pela CK</span><button type="button" class="fav" aria-pressed="false" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+      </div></article>
+      <article class="op" data-tipo="curso"><div class="op-corpo">
+        <span class="op-tipo">Curso</span>
+        <h3>Curso livre de programação para iniciantes</h3>
+        <p>Fundamental II e Ensino Médio</p>
+        <div class="op-rodape"><span class="selo">Moderada pela CK</span><button type="button" class="fav" aria-pressed="false" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+      </div></article>
+      <article class="op" data-tipo="processo"><div class="op-corpo">
+        <span class="op-tipo">Processo seletivo</span>
+        <h3>Processo seletivo de instituto federal</h3>
+        <p>Fundamental II · ensino técnico</p>
+        <div class="op-rodape"><span class="selo selo-prazo">Sai do ar no fim do prazo</span><button type="button" class="fav" aria-pressed="false" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+      </div></article>
+      <article class="op" data-tipo="estagio"><div class="op-corpo">
+        <span class="op-tipo">Estágio</span>
+        <h3>Estágio administrativo</h3>
+        <p>Ensino Médio · elegível a partir do 2º ano</p>
+        <div class="op-rodape"><span class="selo">Moderada pela CK</span><button type="button" class="fav" aria-pressed="false" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+      </div></article>
+      <article class="op" data-tipo="curso"><div class="op-corpo">
+        <span class="op-tipo">Curso</span>
+        <h3>Oficina de redação para o ENEM</h3>
+        <p>Ensino Médio</p>
+        <div class="op-rodape"><span class="selo">Moderada pela CK</span><button type="button" class="fav" aria-pressed="false" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+      </div></article>
+      <article class="op" data-tipo="processo"><div class="op-corpo">
+        <span class="op-tipo">Processo seletivo</span>
+        <h3>Vestibular com bolsa de estudos</h3>
+        <p>Ensino Médio · 3º ano</p>
+        <div class="op-rodape"><span class="selo selo-prazo">Sai do ar no fim do prazo</span><button type="button" class="fav" aria-pressed="false" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+      </div></article>
+    </div>
+    <p class="mural-nota">Cartões ilustrativos. No app, cada escola vê as oportunidades publicadas depois da moderação.</p>
+  </section>
+
+  <!-- PERFIS -->
+  <section class="perfis" id="perfis" aria-labelledby="perfis-titulo">
+    <div class="sec-cab">
+      <p class="rotulo">Perfis</p>
+      <h2 id="perfis-titulo">Uma plataforma, três pontos de vista.</h2>
+    </div>
+    <div class="abas" role="tablist" aria-label="Perfis do ConneCK">
+      <button class="aba ativa" role="tab" id="aba-escola" aria-selected="true" aria-controls="painel-perfil" data-perfil="escola">Escola<span class="aba-luz" aria-hidden="true"></span></button>
+      <button class="aba" role="tab" id="aba-professor" aria-selected="false" aria-controls="painel-perfil" data-perfil="professor" tabindex="-1">Professor</button>
+      <button class="aba" role="tab" id="aba-estudante" aria-selected="false" aria-controls="painel-perfil" data-perfil="estudante" tabindex="-1">Estudante</button>
+    </div>
+    <div class="painel-perfil perfil-escola" id="painel-perfil" role="tabpanel" aria-labelledby="aba-escola">
+      <div class="tile t1"><span class="tile-ico" aria-hidden="true"></span><h3></h3><p></p></div>
+      <div class="tile t2"><h3></h3><p></p></div>
+      <div class="tile t3"><h3></h3><p></p></div>
+      <div class="tile t4"><h3></h3><p></p></div>
+      <div class="tile t5"><h3></h3><p></p></div>
+    </div>
+    <p class="perfis-nota">A administração CK aprova o ingresso das instituições, ajusta os limites de uso e modera o mural de oportunidades.</p>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="final" id="final" aria-labelledby="final-titulo">
+    <svg class="final-raio" id="final-raio" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+      <path class="fr-halo" d=""/><path class="fr-nucleo" d=""/><path class="fr-quente" d=""/>
+    </svg>
+    <div class="final-flash" aria-hidden="true"></div>
+    <div class="final-conteudo">
+      <p class="rotulo rotulo-claro">Gratuito para as instituições</p>
+      <h2 id="final-titulo"><span class="linha">Acenda as conexões</span> <span class="linha">da sua escola.</span></h2>
+      <p class="final-sub">Sem plano pago e sem cobrança. A instituição solicita o ingresso, a CK analisa, e a escola ganha o seu próprio ambiente.</p>
+      <div class="final-acoes">
+        <a class="btn btn-branco mag acao-app" href="/solicitar-ingresso"><span>Solicitar ingresso</span><i aria-hidden="true"></i></a>
+        <a class="btn btn-claro mag acao-app" href="/entrar"><span>Experimentar</span></a>
+        <a class="btn btn-claro mag acao-app" href="/entrar"><span>Entrar</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-marca"><img src="/inicio/conneck.webp" alt="Logotipo do ConneCK" width="877" height="900"><span>Conne<b>CK</b></span></div>
+  <p>Um produto CK Group · Conscious Knowledge</p>
+  <nav aria-label="Rodapé"><a href="#jornada">Jornada</a><a href="#modulos">Módulos</a><a href="#oportunidades">Oportunidades</a><a href="#perfis">Perfis</a></nav>
+</footer>
+
+
+
+<script src="/inicio/vendor/gsap/gsap.min.js"></script>
+<script src="/inicio/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/inicio/vendor/gsap/SplitText.min.js"></script>
+<script src="/inicio/vendor/gsap/Flip.min.js"></script>
+<script src="/inicio/vendor/gsap/CustomEase.min.js"></script>
+<script type="module" src="/inicio/main.js"></script>
+</body>
+</html>
